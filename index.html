@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vivieda Web — Boutique Web Studio by Anmol</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F7F1E5',
+            oat: '#EDE4D3',
+            wheat: '#DCCFB8',
+            walnut: '#1E1A16',
+            sage: '#566B54',
+            'sage-dark': '#3F503E',
+            'sage-soft': '#E2EAE0',
+            terracotta: '#C26D4A',
+            'terracotta-dark': '#A35637',
+            'terracotta-soft': '#F3E3DC',
+            stone: '#665B50',
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F1E5;
+      color: #1E1A16;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes heroKenBurns {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.07); }
+    }
+    .hero-zoom {
+      animation: heroKenBurns 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .card-img {
+      transform: scale(1.06);
+    }
+
+    .chip-btn.selected,
+    .filter-btn.active {
+      background-color: #C26D4A;
+      color: #F7F1E5;
+      border-color: #C26D4A;
+    }
+
+    .mood-btn.active {
+      border-color: #1E1A16;
+      box-shadow: 0 6px 16px -4px rgba(30, 26, 22, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .wa-pill.active {
+      background-color: #566B54;
+      color: #F7F1E5;
+      border-color: #566B54;
+    }
+
+    @keyframes driftSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(4deg); }
+    }
+    .drift-slow {
+      animation: driftSlow 11s ease-in-out infinite;
+    }
+    .drift-reverse {
+      animation: driftSlow 14s ease-in-out infinite reverse;
+    }
+
+    /* 1. Interactive Mood Lab Canvas */
+    .lab-canvas {
+      position: relative;
+      overflow: hidden;
+      background-color: #EDE4D3;
+      background-image:
+        radial-gradient(circle at 6% 20%, rgba(194, 109, 74, 0.18) 0%, transparent 36%),
+        radial-gradient(circle at 94% 80%, rgba(86, 107, 84, 0.2) 0%, transparent 38%),
+        radial-gradient(circle at 50% 50%, rgba(247, 241, 229, 0.5) 0%, transparent 65%),
+        radial-gradient(rgba(30, 26, 22, 0.095) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+    }
+
+    /* 2. Selected Concepts Canvas */
+    .work-canvas {
+      position: relative;
+      overflow: hidden;
+      background-color: #F7F1E5;
+      background-image:
+        radial-gradient(circle at 92% 12%, rgba(194, 109, 74, 0.12) 0%, transparent 34%),
+        radial-gradient(circle at 8% 88%, rgba(86, 107, 84, 0.14) 0%, transparent 36%),
+        linear-gradient(to right, rgba(30, 26, 22, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 26, 22, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* 3. Before/After Canvas */
+    .diff-canvas {
+      position: relative;
+      overflow: hidden;
+      background-color: #EDE4D3;
+      background-image:
+        radial-gradient(circle at 12% 50%, rgba(86, 107, 84, 0.16) 0%, transparent 35%),
+        radial-gradient(circle at 88% 50%, rgba(194, 109, 74, 0.14) 0%, transparent 35%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(30, 26, 22, 0.025) 0px,
+          rgba(30, 26, 22, 0.025) 1px,
+          transparent 1px,
+          transparent 16px
+        );
+    }
+
+    /* 4. Process & FAQ Canvas */
+    .process-canvas {
+      position: relative;
+      overflow: hidden;
+      background-color: #F7F1E5;
+      background-image:
+        radial-gradient(circle at 5% 30%, rgba(86, 107, 84, 0.13) 0%, transparent 32%),
+        radial-gradient(circle at 95% 70%, rgba(194, 109, 74, 0.13) 0%, transparent 32%),
+        radial-gradient(rgba(86, 107, 84, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    /* Before/After Slider Handle */
+    #ba-slider {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+    #ba-after {
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      overflow: hidden;
+    }
+    #ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #F7F1E5;
+      cursor: ew-resize;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/30 selection:text-walnut">
+
+  <!-- Transparent Floating Navbar -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-28 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3.5 group">
+        <img src="logo.jpeg.jpeg" alt="Vivieda Web Logo" class="h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover shadow-md border border-wheat/60" />
+        <span id="nav-brand" class="font-semibold tracking-tight text-2xl text-parchment transition-colors">Vivieda Web</span>
+      </a>
+
+      <nav id="nav-links" class="hidden md:flex items-center gap-9 text-base font-medium text-parchment/90 transition-colors">
+        <a href="#work" class="hover:text-terracotta transition-colors">Concepts</a>
+        <a href="#lab" class="hover:text-terracotta transition-colors">Craft</a>
+        <a href="#process" class="hover:text-terracotta transition-colors">Process</a>
+        <a href="#contact" class="hover:text-terracotta transition-colors">Start a Project</a>
+      </nav>
+
+      <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20visited%20Vivieda%20Web%20and%20want%20to%20build%20a%20website%20for%20my%20business."
+         target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-parchment text-walnut text-base font-semibold hover:bg-terracotta hover:text-parchment transition-all shadow-lg">
+        <span>WhatsApp</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Full-Bleed Cinematic Hero -->
+  <section class="relative min-h-[92vh] flex items-end pb-16 sm:pb-24 overflow-hidden bg-walnut">
+    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1800&q=85"
+         alt="Warm sunlit modern studio cafe"
+         class="absolute inset-0 w-full h-full object-cover hero-zoom opacity-70" />
+    <div class="absolute inset-0 bg-gradient-to-t from-walnut via-walnut/45 to-walnut/30"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full pt-32">
+      <div class="max-w-3xl">
+        <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-parchment/15 backdrop-blur-md border border-parchment/25 text-parchment text-xs font-medium tracking-wider uppercase mb-6">
+          <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+          Vivieda Web • Independent Studio by Anmol
+        </p>
+
+        <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl leading-[0.98] text-parchment tracking-tight mb-6">
+          Websites that feel like <span class="italic text-terracotta">stepping inside</span> your space.
+        </h1>
+
+        <p class="text-base sm:text-xl text-parchment/85 max-w-xl leading-relaxed mb-9">
+          Warm, modern, mobile-first websites for cafes, clinics, salons, and boutiques—built to turn browsers into real WhatsApp conversations.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20would%20love%20to%20discuss%20a%20website%20with%20Vivieda%20Web."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-sage text-parchment font-semibold text-sm hover:bg-sage-dark transition-all shadow-xl">
+            Start a Project on WhatsApp
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#work" class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-parchment/15 backdrop-blur-md border border-parchment/30 text-parchment font-medium text-sm hover:bg-parchment hover:text-walnut transition-all">
+            View Concept Work
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infinite Scrolling Marquee Strip -->
+  <div class="bg-sage text-parchment py-4 overflow-hidden border-y border-sage-dark">
+    <div class="marquee-track text-sm sm:text-base tracking-wide font-medium">
+      <span class="mx-8 flex items-center gap-3">✦ Cafes & Roasteries</span>
+      <span class="mx-8 flex items-center gap-3">✦ Dental & Wellness Clinics</span>
+      <span class="mx-8 flex items-center gap-3">✦ Beauty Salons & Spas</span>
+      <span class="mx-8 flex items-center gap-3">✦ Boutiques & Local Brands</span>
+      <span class="mx-8 flex items-center gap-3">✦ Direct WhatsApp Booking</span>
+      <span class="mx-8 flex items-center gap-3">✦ Yoga & Fitness Studios</span>
+      <span class="mx-8 flex items-center gap-3">✦ Cafes & Roasteries</span>
+      <span class="mx-8 flex items-center gap-3">✦ Dental & Wellness Clinics</span>
+      <span class="mx-8 flex items-center gap-3">✦ Beauty Salons & Spas</span>
+      <span class="mx-8 flex items-center gap-3">✦ Boutiques & Local Brands</span>
+      <span class="mx-8 flex items-center gap-3">✦ Direct WhatsApp Booking</span>
+      <span class="mx-8 flex items-center gap-3">✦ Yoga & Fitness Studios</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: Interactive Mood Lab + WhatsApp Simulator -->
+  <section id="lab" class="lab-canvas py-20 border-b border-wheat">
+
+    <svg class="hidden lg:block pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 w-[360px] h-[360px] text-sage/25 drift-slow"
+         viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="1.2">
+      <circle cx="150" cy="150" r="140" stroke-dasharray="6 8" />
+      <circle cx="150" cy="150" r="110" />
+      <circle cx="150" cy="150" r="78" stroke-dasharray="3 6" />
+      <path d="M150 20 L150 280 M20 150 L280 150" opacity="0.45" />
+      <circle cx="150" cy="150" r="8" fill="#C26D4A" fill-opacity="0.35" stroke="none" />
+    </svg>
+
+    <svg class="hidden lg:block pointer-events-none absolute -right-14 top-14 w-[300px] h-[420px] text-terracotta/30 drift-reverse"
+         viewBox="0 0 240 360" fill="none" stroke="currentColor" stroke-width="1.3">
+      <path d="M40 340 V120 C40 60 200 60 200 120 V340" />
+      <path d="M62 340 V126 C62 84 178 84 178 126 V340" stroke-dasharray="5 6" />
+      <path d="M120 320 C120 250 112 200 126 140" stroke="#566B54" stroke-opacity="0.5" />
+      <path d="M122 250 C96 244 88 224 94 210 C110 214 120 232 122 250 Z" fill="#566B54" fill-opacity="0.18" stroke="none" />
+      <path d="M120 215 C148 208 158 188 152 174 C134 178 122 196 120 215 Z" fill="#C26D4A" fill-opacity="0.22" stroke="none" />
+    </svg>
+
+    <div class="pointer-events-none select-none absolute bottom-1 inset-x-0 flex justify-center overflow-hidden opacity-[0.048]">
+      <span class="font-serif italic text-[8rem] lg:text-[12.5rem] leading-none text-walnut whitespace-nowrap">
+        Vivieda Web • Craft • Design
+      </span>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-8 items-stretch">
+
+      <div class="lg:col-span-7 reveal rounded-[2rem] bg-parchment border border-wheat p-7 sm:p-9 flex flex-col justify-between gap-6 shadow-sm">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-2">Interactive Mood Lab</p>
+          <h2 class="font-serif text-3xl sm:text-5xl text-walnut leading-tight">
+            Test your brand’s <span class="italic text-sage">color mood</span> live.
+          </h2>
+          <p class="text-sm text-stone mt-2 max-w-lg">Tap any earthy palette below to preview how your business card & website header transform instantly.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button type="button" class="mood-btn active flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-wheat bg-oat text-xs font-semibold transition-all"
+                  data-bg="#F7F1E5" data-ink="#1E1A16" data-accent="#566B54" data-sub="#C26D4A" data-name="Amber & Oat" data-tag="Warm Parchment & Sage">
+            <span class="flex -space-x-1"><span class="w-4 h-4 rounded-full bg-[#F7F1E5] border border-walnut/20"></span><span class="w-4 h-4 rounded-full bg-[#566B54]"></span><span class="w-4 h-4 rounded-full bg-[#C26D4A]"></span></span>
+            <span>Parchment & Sage</span>
+          </button>
+          <button type="button" class="mood-btn flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-wheat bg-oat text-xs font-semibold transition-all"
+                  data-bg="#231D18" data-ink="#F7F1E5" data-accent="#C26D4A" data-sub="#E2EAE0" data-name="Cedar & Bean" data-tag="Espresso & Clay">
+            <span class="flex -space-x-1"><span class="w-4 h-4 rounded-full bg-[#231D18]"></span><span class="w-4 h-4 rounded-full bg-[#C26D4A]"></span><span class="w-4 h-4 rounded-full bg-[#E2EAE0]"></span></span>
+            <span>Espresso & Clay</span>
+          </button>
+          <button type="button" class="mood-btn flex items-center gap-2.5 px-4 py-2.5 rounded-full border border-wheat bg-oat text-xs font-semibold transition-all"
+                  data-bg="#E2EAE0" data-ink="#1E1A16" data-accent="#3F503E" data-sub="#C26D4A" data-name="Sage & Breath" data-tag="Eucalyptus & Forest">
+            <span class="flex -space-x-1"><span class="w-4 h-4 rounded-full bg-[#E2EAE0]"></span><span class="w-4 h-4 rounded-full bg-[#3F503E]"></span><span class="w-4 h-4 rounded-full bg-[#C26D4A]"></span></span>
+            <span>Sage & Forest</span>
+          </button>
+        </div>
+
+        <div id="mood-preview" class="rounded-2xl p-6 sm:p-8 border border-wheat/80 transition-all duration-500" style="background:#F7F1E5; color:#1E1A16;">
+          <div class="flex items-center justify-between border-b border-current/15 pb-4 mb-5">
+            <span id="mood-brand" class="font-serif text-2xl">Amber & Oat</span>
+            <span id="mood-tag" class="text-[11px] px-3 py-1 rounded-full font-medium" style="background:#566B54; color:#F7F1E5;">Warm Parchment & Sage</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 items-center">
+            <div>
+              <p class="font-serif text-3xl leading-tight mb-2">Freshly brewed calm, every morning.</p>
+              <p class="text-xs opacity-75 mb-4">Preview of your hero typography, button contrast, and warm tone.</p>
+              <span id="mood-cta" class="inline-block px-5 py-2 rounded-full text-xs font-semibold" style="background:#C26D4A; color:#F7F1E5;">Reserve via WhatsApp →</span>
+            </div>
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80" alt="Live mood preview" class="w-full h-36 object-cover rounded-xl shadow-md" />
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 reveal rounded-[2rem] bg-walnut text-parchment p-7 sm:p-8 flex flex-col justify-between gap-5 shadow-xl">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-1">See It In Action</p>
+          <h3 class="font-serif text-3xl leading-tight">How your customers reach you.</h3>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <button type="button" class="wa-pill active px-3.5 py-1.5 rounded-full border border-parchment/25 text-xs font-medium transition-all" data-flow="cafe">Cafe Table</button>
+            <button type="button" class="wa-pill px-3.5 py-1.5 rounded-full border border-parchment/25 text-xs font-medium transition-all" data-flow="clinic">Clinic Slot</button>
+            <button type="button" class="wa-pill px-3.5 py-1.5 rounded-full border border-parchment/25 text-xs font-medium transition-all" data-flow="salon">Salon Consult</button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#EFEAE2] text-walnut overflow-hidden shadow-2xl border border-parchment/15">
+          <div class="bg-[#075E54] text-white px-4 py-3 flex items-center gap-3">
+            <img src="logo.jpeg.jpeg" alt="Vivieda Web" class="w-8 h-8 rounded-full object-cover border border-white/40" />
+            <div class="leading-tight">
+              <p class="text-xs font-semibold">Vivieda Web • Anmol</p>
+              <p class="text-[10px] text-white/75">Online • Replies fast</p>
+            </div>
+          </div>
+          <div class="p-4 space-y-3 text-xs min-h-[190px]" id="wa-chat-body">
+            <div class="bg-white rounded-xl rounded-tl-none px-3.5 py-2.5 shadow-sm max-w-[88%]">
+              <p>Tap a button above to preview a pre-filled WhatsApp inquiry sent straight from your site.</p>
+            </div>
+            <div id="wa-user-msg" class="ml-auto bg-[#DCF8C6] rounded-xl rounded-tr-none px-3.5 py-2.5 shadow-sm max-w-[90%]">
+              <p>Hi! I’d like to reserve a table for 4 at <strong>Amber & Oat</strong> this evening around 7 PM.</p>
+            </div>
+            <div id="wa-reply-msg" class="bg-white rounded-xl rounded-tl-none px-3.5 py-2.5 shadow-sm max-w-[88%]">
+              <p>Your table for 4 is noted! See you at 7 PM ☕</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20just%20tested%20the%20WhatsApp%20flow%20on%20Vivieda%20Web.%20Can%20we%20add%20this%20to%20my%20website%3F"
+           target="_blank" rel="noopener noreferrer"
+           class="w-full py-3 rounded-full bg-terracotta text-parchment text-center text-xs font-semibold hover:bg-terracotta-dark transition-colors">
+          Try a Real Message to +91 70113 63007 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Filterable 10-Card Concept Showcase -->
+  <section id="work" class="work-canvas py-20">
+
+    <div class="hidden xl:flex pointer-events-none select-none absolute left-5 top-1/2 -translate-y-1/2 -rotate-90 origin-center items-center gap-4 text-[11px] uppercase tracking-[0.35em] text-walnut/25 font-semibold whitespace-nowrap">
+      <span>Selected Concepts</span>
+      <span class="w-12 h-[1px] bg-terracotta/40"></span>
+      <span>Vivieda Web Studio</span>
+    </div>
+
+    <svg class="hidden lg:block pointer-events-none absolute -right-24 -top-12 w-[320px] h-[320px] text-terracotta/18 drift-slow"
+         viewBox="0 0 260 260" fill="none" stroke="currentColor" stroke-width="1.2">
+      <circle cx="130" cy="130" r="118" stroke-dasharray="4 7" />
+      <circle cx="130" cy="130" r="88" />
+      <path d="M130 12 V248 M12 130 H248 M46 46 L214 214 M214 46 L46 214" opacity="0.35" />
+      <circle cx="130" cy="130" r="24" fill="#C26D4A" fill-opacity="0.12" stroke="none" />
+    </svg>
+
+    <svg class="hidden lg:block pointer-events-none absolute -left-16 bottom-12 w-[340px] h-[220px] text-sage/20 drift-reverse"
+         viewBox="0 0 340 200" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M10 150 C80 40, 180 190, 260 80 C290 40, 315 55, 330 70" />
+      <path d="M10 175 C85 65, 185 215, 265 105 C295 65, 315 80, 330 95" stroke-dasharray="5 6" />
+    </svg>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-2">Selected Concepts</p>
+          <h2 class="font-serif text-4xl sm:text-6xl text-walnut leading-none">Designed to feel alive.</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="concept-filters">
+          <button class="filter-btn active px-4 py-2 rounded-full border border-wheat text-xs sm:text-sm font-medium transition-all" data-filter="all">All 10</button>
+          <button class="filter-btn px-4 py-2 rounded-full border border-wheat bg-oat text-walnut text-xs sm:text-sm font-medium hover:border-terracotta transition-all" data-filter="food">Cafes & Food</button>
+          <button class="filter-btn px-4 py-2 rounded-full border border-wheat bg-oat text-walnut text-xs sm:text-sm font-medium hover:border-terracotta transition-all" data-filter="health">Clinics & Wellness</button>
+          <button class="filter-btn px-4 py-2 rounded-full border border-wheat bg-oat text-walnut text-xs sm:text-sm font-medium hover:border-terracotta transition-all" data-filter="beauty">Salons & Beauty</button>
+          <button class="filter-btn px-4 py-2 rounded-full border border-wheat bg-oat text-walnut text-xs sm:text-sm font-medium hover:border-terracotta transition-all" data-filter="retail">Retail & Decor</button>
+          <button class="filter-btn px-4 py-2 rounded-full border border-wheat bg-oat text-walnut text-xs sm:text-sm font-medium hover:border-terracotta transition-all" data-filter="stays">Stays & Events</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="concept-grid">
+
+        <!-- 1. Cafe & Bakery -->
+        <article class="concept-card group reveal rounded-[1.75rem] overflow-hidden bg-oat border border-wheat flex flex-col shadow-sm" data-cat="food">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Amber & Oat Bakehouse" class="w-full h-full object-cover card-img" />
+            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-parchment/92 backdrop-blur-sm text-walnut text-xs font-semibold">Cafe & Bakery</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+            <div>
+              <h3 class="font-serif text-3xl text-walnut">Amber & Oat Bakehouse</h3>
+              <p class="text-sm text-stone mt-1.5 leading-relaxed">Editorial sourdough menu, morning bake highlights, photo gallery & WhatsApp table booking.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-full bg-parchment text-[11px] font-medium text-stone border border-wheat">Interactive Menu</span>
+                <span class="px-2.5 py-1 rounded-full bg-sage-soft text-[11px] font-medium text-sage">WhatsApp Reserve</span>
+              </div>
+            </div>
+            <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20loved%20the%20Amber%20%26%20Oat%20concept." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-between px-4 py-2.5 rounded-full bg-parchment border border-wheat text-sm font-semibold text-walnut group-hover:bg-walnut group-hover:text-parchment transition-colors">
+              <span>Request similar style</span><span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. Dental Clinic -->
+        <article class="concept-card group reveal rounded-[1.75rem] overflow-hidden bg-oat border border-wheat flex flex-col shadow-sm" data-cat="health">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="Solis Care Studio" class="w-full h-full object-cover card-img" />
+            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-parchment/92 backdrop-blur-sm text-walnut text-xs font-semibold">Dental Clinic</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+            <div>
+              <h3 class="font-serif text-3xl text-walnut">Solis Care Studio</h3>
+              <p class="text-sm text-stone mt-1.5 leading-relaxed">Calm patient-first design with reassuring doctor profiles, treatment list & quick slot requests.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-full bg-parchment text-[11px] font-medium text-stone border border-wheat">Doctor Profiles</span>
+                <span class="px-2.5 py-1 rounded-full bg-sage-soft text-[11px] font-medium text-sage">Slot Inquiry</span>
+              </div>
+            </div>
+            <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20loved%20the%20Solis%20Care%20concept." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-between px-4 py-2.5 rounded-full bg-parchment border border-wheat text-sm font-semibold text-walnut group-hover:bg-sage group-hover:text-parchment transition-colors">
+              <span>Request similar style</span><span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. Salon & Hair -->
+        <article class="concept-card group reveal rounded-[1.75rem] overflow-hidden bg-oat border border-wheat flex flex-col shadow-sm" data-cat="beauty">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80" alt="Velvet & Clay Salon" class="w-full h-full object-cover card-img" />
+            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-parchment/92 backdrop-blur-sm text-walnut text-xs font-semibold">Salon & Hair</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+            <div>
+              <h3 class="font-serif text-3xl text-walnut">Velvet & Clay Salon</h3>
+              <p class="text-sm text-stone mt-1.5 leading-relaxed">Warm boutique lookbook showcasing bridal packages, hair rituals & direct WhatsApp consultation.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-full bg-parchment text-[11px] font-medium text-stone border border-wheat">Service Lookbook</span>
+                <span class="px-2.5 py-1 rounded-full bg-terracotta-soft text-[11px] font-medium text-terracotta-dark">Quick Chat</span>
+              </div>
+            </div>
+            <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20loved%20the%20Velvet%20%26%20Clay%20concept." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-between px-4 py-2.5 rounded-full bg-parchment border border-wheat text-sm font-semibold text-walnut group-hover:bg-terracotta group-hover:text-parchment transition-colors">
+              <span>Request similar style</span><span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 4. Retail Boutique -->
+        <article class="concept-card group reveal rounded-[1.75rem] overflow-hidden bg-oat border border-wheat flex flex-col shadow-sm" data-cat="retail">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" alt="Linen & Loom Studio" class="w-full h-full object-cover card-img" />
+            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-parchment/92 backdrop-blur-sm text-walnut text-xs font-semibold">Apparel Boutique</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+            <div>
+              <h3 class="font-serif text-3xl text-walnut">Linen & Loom Studio</h3>
+              <p class="text-sm text-stone mt-1.5 leading-relaxed">Clean collection grid for clothing and lifestyle brands with effortless mobile product browsing.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-full bg-parchment text-[11px] font-medium text-stone border border-wheat">Product Grid</span>
+                <span class="px-2.5 py-1 rounded-full bg-sage-soft text-[11px] font-medium text-sage">Order on WA</span>
+              </div>
+            </div>
+            <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20loved%20the%20Linen%20%26%20Loom%20concept." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-between px-4 py-2.5 rounded-full bg-parchment border border-wheat text-sm font-semibold text-walnut group-hover:bg-walnut group-hover:text-parchment transition-colors">
+              <span>Request similar style</span><span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 5. Spa & Yoga -->
+        <article class="concept-card group reveal rounded-[1.75rem] overflow-hidden bg-oat border border-wheat flex flex-col shadow-sm" data-cat="health">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=80" alt="Sage & Breath Studio" class="w-full h-full object-cover card-img" />
+            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-parchment/92 backdrop-blur-sm text-walnut text-xs font-semibold">Spa & Yoga</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+            <div>
+              <h3 class="font-serif text-3xl text-walnut">Sage & Breath Studio</h3>
+              <p class="text-sm text-stone mt-1.5 leading-relaxed">Peaceful class timetable, instructor stories & one-tap trial session booking via WhatsApp.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-full bg-parchment text-[11px] font-medium text-stone border border-wheat">Class Schedule</span>
+                <span class="px-2.5 py-1 rounded-full bg-sage-soft text-[11px] font-medium text-sage">Trial Booking</span>
+              </div>
+            </div>
+            <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20loved%20the%20Sage%20%26%20Breath%20concept." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-between px-4 py-2.5 rounded-full bg-parchment border border-wheat text-sm font-semibold text-walnut group-hover:bg-sage group-hover:text-parchment transition-colors">
+              <span>Request similar style</span><span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 6. Fine Dining / Bistro -->
+        <article class="concept-card group reveal rounded-[1.75rem] overflow-hidden bg-oat border border-wheat flex flex-col shadow-sm" data-cat="food">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Saffron & Stone Bistro" class="w-full h-full object-cover card-img" />
+            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-parchment/92 backdrop-blur-sm text-walnut text-xs font-semibold">Restaurant</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+            <div>
+              <h3 class="font-serif text-3xl text-walnut">Saffron & Stone Bistro</h3>
+              <p class="text-sm text-stone mt-1.5 leading-relaxed">Moody dining gallery, chef’s seasonal tasting menu & instant WhatsApp table reservations.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-full bg-parchment text-[11px] font-medium text-stone border border-wheat">Tasting Menu</span>
+                <span class="px-2.5 py-1 rounded-full bg-terracotta-soft text-[11px] font-medium text-terracotta-dark">Table Inquiry</span>
+              </div>
+            </div>
+            <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20loved%20the%20Saffron%20%26%20Stone%20restaurant%20concept." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-between px-4 py-2.5 rounded-full bg-parchment border border-wheat text-sm font-semibold text-walnut group-hover:bg-terracotta group-hover:text-parchment transition-colors">
+              <span>Request similar style</span><span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 7. Boutique Homestay / Hotel -->
+        <article class="concept-card group reveal rounded-[1.75rem] overflow-hidden bg-oat border border-wheat flex flex-col shadow-sm" data-cat="stays">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" alt="Terra Villa Homestay" class="w-full h-full object-cover card-img" />
+            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-parchment/92 backdrop-blur-sm text-walnut text-xs font-semibold">Homestay & Villa</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+            <div>
+              <h3 class="font-serif text-3xl text-walnut">Terra Villa Retreat</h3>
+              <p class="text-sm text-stone mt-1.5 leading-relaxed">Room showcases, local sightseeing guide & direct date-availability requests on WhatsApp.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-full bg-parchment text-[11px] font-medium text-stone border border-wheat">Room Gallery</span>
+                <span class="px-2.5 py-1 rounded-full bg-sage-soft text-[11px] font-medium text-sage">Date Check</span>
+              </div>
+            </div>
+            <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20loved%20the%20Terra%20Villa%20homestay%20concept." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-between px-4 py-2.5 rounded-full bg-parchment border border-wheat text-sm font-semibold text-walnut group-hover:bg-sage group-hover:text-parchment transition-colors">
+              <span>Request similar style</span><span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 8. Fitness & Pilates Gym -->
+        <article class="concept-card group reveal rounded-[1.75rem] overflow-hidden bg-oat border border-wheat flex flex-col shadow-sm" data-cat="health">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Form & Core Gym" class="w-full h-full object-cover card-img" />
+            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-parchment/92 backdrop-blur-sm text-walnut text-xs font-semibold">Fitness & Gym</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+            <div>
+              <h3 class="font-serif text-3xl text-walnut">Form & Core Club</h3>
+              <p class="text-sm text-stone mt-1.5 leading-relaxed">Trainer highlights, batch timings, equipment tour & quick membership inquiry buttons.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-full bg-parchment text-[11px] font-medium text-stone border border-wheat">Batch Timings</span>
+                <span class="px-2.5 py-1 rounded-full bg-terracotta-soft text-[11px] font-medium text-terracotta-dark">Free Trial</span>
+              </div>
+            </div>
+            <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20loved%20the%20Form%20%26%20Core%20gym%20concept." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-between px-4 py-2.5 rounded-full bg-parchment border border-wheat text-sm font-semibold text-walnut group-hover:bg-walnut group-hover:text-parchment transition-colors">
+              <span>Request similar style</span><span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 9. Florist & Home Decor -->
+        <article class="concept-card group reveal rounded-[1.75rem] overflow-hidden bg-oat border border-wheat flex flex-col shadow-sm" data-cat="retail">
+          <div class="relative h-64 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=900&q=80" alt="Petal & Pot Florist" class="w-full h-full object-cover card-img" />
+            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-parchment/92 backdrop-blur-sm text-walnut text-xs font-semibold">Florist & Decor</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between gap-5">
+            <div>
+              <h3 class="font-serif text-3xl text-walnut">Petal & Pot Studio</h3>
+              <p class="text-sm text-stone mt-1.5 leading-relaxed">Seasonal bouquet lookbook, custom event arrangements & same-day WhatsApp order flow.</p>
+              <div class="flex flex-wrap gap-1.5 mt-4">
+                <span class="px-2.5 py-1 rounded-full bg-parchment text-[11px] font-medium text-stone border border-wheat">Bouquet Catalog</span>
+                <span class="px-2.5 py-1 rounded-full bg-sage-soft text-[11px] font-medium text-sage">Quick Order</span>
+              </div>
+            </div>
+            <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20loved%20the%20Petal%20%26%20Pot%20florist%20concept." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center justify-between px-4 py-2.5 rounded-full bg-parchment border border-wheat text-sm font-semibold text-walnut group-hover:bg-terracotta group-hover:text-parchment transition-colors">
+              <span>Request similar style</span><span>↗</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 10. Photography & Events — Full Horizontal Featured Card -->
+        <article class="concept-card group reveal rounded-[1.75rem] overflow-hidden bg-oat border border-wheat flex flex-col lg:flex-row lg:col-span-3 md:col-span-2 shadow-sm" data-cat="stays">
+          <div class="relative h-64 lg:h-auto lg:w-1/2 overflow-hidden shrink-0">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" alt="Katha Events & Stories" class="w-full h-full object-cover card-img" />
+            <span class="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-parchment/92 backdrop-blur-sm text-walnut text-xs font-semibold">Events & Weddings • Featured Horizontal Layout</span>
+          </div>
+          <div class="p-6 sm:p-10 flex flex-col flex-1 justify-between gap-6">
+            <div>
+              <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-2">Full-Width Showcase</p>
+              <h3 class="font-serif text-3xl sm:text-5xl text-walnut leading-tight">Katha Event Stories</h3>
+              <p class="text-sm sm:text-base text-stone mt-3 leading-relaxed max-w-xl">Story-driven photo portfolio crafted for wedding planners, photographers, and event studios—featuring warm editorial spacing, full-bleed galleries, and instant WhatsApp date-availability checks.</p>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span class="px-3 py-1 rounded-full bg-parchment text-xs font-medium text-stone border border-wheat">Full-Bleed Photo Portfolio</span>
+                <span class="px-3 py-1 rounded-full bg-sage-soft text-xs font-medium text-sage">Instant Date Check</span>
+                <span class="px-3 py-1 rounded-full bg-terracotta-soft text-xs font-medium text-terracotta-dark">Direct WhatsApp Call</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-wheat/70">
+              <span class="text-xs text-stone">Adaptable for any creative studio, planner, or venue.</span>
+              <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20I%20loved%20the%20Katha%20Events%20concept." target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-walnut text-parchment text-sm font-semibold group-hover:bg-sage transition-colors">
+                <span>Request similar style</span><span>↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Before / After Slider -->
+  <section class="diff-canvas py-20 border-y border-wheat">
+
+    <div class="hidden md:block pointer-events-none select-none absolute top-6 left-8 text-sage/40 font-mono text-lg">+</div>
+    <div class="hidden md:block pointer-events-none select-none absolute top-6 right-8 text-terracotta/40 font-mono text-lg">+</div>
+    <div class="hidden md:block pointer-events-none select-none absolute bottom-6 left-8 text-terracotta/40 font-mono text-lg">+</div>
+    <div class="hidden md:block pointer-events-none select-none absolute bottom-6 right-8 text-sage/40 font-mono text-lg">+</div>
+
+    <svg class="hidden lg:block pointer-events-none absolute -left-20 top-1/2 -translate-y-1/2 w-[320px] h-[320px] text-sage/20 drift-slow"
+         viewBox="0 0 260 260" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M130 20 C210 20, 240 90, 240 130 C240 200, 190 240, 130 240 C60 240, 20 190, 20 130 C20 70, 60 20, 130 20 Z" stroke-dasharray="6 8" />
+      <circle cx="130" cy="130" r="64" fill="#566B54" fill-opacity="0.08" stroke="none" />
+    </svg>
+
+    <svg class="hidden lg:block pointer-events-none absolute -right-16 bottom-6 w-[280px] h-[280px] text-terracotta/25 drift-reverse"
+         viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.4">
+      <path d="M30 210 L120 30 L210 210 Z" stroke-dasharray="5 6" />
+      <circle cx="120" cy="150" r="34" />
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-sage font-semibold mb-2">The Difference</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-walnut">Drag to compare <span class="italic text-terracotta">template vs. Vivieda Web.</span></h2>
+        </div>
+        <p class="text-sm text-stone">Slide left or right to see how calm hierarchy and photography elevate trust.</p>
+      </div>
+
+      <div id="ba-slider" class="rounded-[2rem] border border-wheat shadow-xl h-[340px] sm:h-[400px] bg-white">
+        <div class="absolute inset-0 bg-slate-100 p-8 sm:p-12 flex flex-col justify-between text-slate-600">
+          <div class="flex items-center justify-between border-b border-slate-300 pb-3">
+            <span class="font-mono text-xs font-bold uppercase">GENERIC_SITE_TEMPLATE.HTML</span>
+            <span class="text-xs bg-red-100 text-red-700 px-2.5 py-0.5 rounded">Cluttered • Cold</span>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-4 my-auto">
+            <div class="border border-slate-300 bg-white p-4 rounded text-xs">
+              <p class="font-bold text-slate-800 mb-1">Tiny Menu Text</p>
+              <p>Hard to read on phones, no clear photos or story.</p>
+            </div>
+            <div class="border border-slate-300 bg-white p-4 rounded text-xs">
+              <p class="font-bold text-slate-800 mb-1">Long Contact Form</p>
+              <p>Asks for 8 fields before customers can ask a question.</p>
+            </div>
+            <div class="border border-slate-300 bg-white p-4 rounded text-xs">
+              <p class="font-bold text-slate-800 mb-1">Generic Stock Blue</p>
+              <p>Looks identical to every other local business online.</p>
+            </div>
+          </div>
+          <p class="text-xs font-mono text-right text-slate-400">Drag handle ←</p>
+        </div>
+
+        <div id="ba-after">
+          <div class="w-[calc(100vw-2.5rem)] max-w-[calc(72rem-4rem)] h-[340px] sm:h-[400px] bg-sage text-parchment p-8 sm:p-12 flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-parchment/20 pb-3">
+              <span class="font-serif text-xl italic">Vivieda Web Studio</span>
+              <span class="text-xs bg-terracotta text-parchment px-3 py-1 rounded-full font-semibold">Warm • Converts</span>
+            </div>
+            <div class="my-auto max-w-md">
+              <p class="font-serif text-3xl sm:text-5xl leading-tight mb-3">Warm, unmistakable & built for phones.</p>
+              <p class="text-sm text-parchment/85">Generous spacing, curated photography, earthy color moods, and 1-tap WhatsApp inquiries.</p>
+            </div>
+            <p class="text-xs text-parchment/70">→ Slide to reveal generic</p>
+          </div>
+        </div>
+
+        <div id="ba-handle">
+          <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-parchment border-2 border-walnut text-walnut shadow-lg flex items-center justify-center text-xs font-bold">
+            ↔
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Process + FAQ Split -->
+  <section id="process" class="process-canvas py-24">
+
+    <svg class="hidden lg:block pointer-events-none absolute -left-10 bottom-10 w-[240px] h-[340px] text-sage/25 drift-slow"
+         viewBox="0 0 200 300" fill="none" stroke="currentColor" stroke-width="1.3">
+      <path d="M100 290 C95 210, 105 140, 100 40" />
+      <path d="M100 210 C60 200, 42 170, 52 148 C78 158, 96 184, 100 210 Z" fill="#566B54" fill-opacity="0.14" stroke="none" />
+      <path d="M100 165 C140 155, 158 125, 148 103 C122 113, 104 139, 100 165 Z" fill="#C26D4A" fill-opacity="0.16" stroke="none" />
+      <path d="M100 120 C70 112, 58 88, 66 72 C84 80, 96 100, 100 120 Z" fill="#566B54" fill-opacity="0.12" stroke="none" />
+    </svg>
+
+    <svg class="hidden lg:block pointer-events-none absolute -right-14 top-12 w-[260px] h-[320px] text-terracotta/25 drift-reverse"
+         viewBox="0 0 220 280" fill="none" stroke="currentColor" stroke-width="1.3">
+      <rect x="24" y="24" width="172" height="232" rx="86" stroke-dasharray="5 6" />
+      <rect x="46" y="46" width="128" height="188" rx="64" />
+      <circle cx="110" cy="140" r="14" fill="#C26D4A" fill-opacity="0.2" stroke="none" />
+    </svg>
+
+    <div class="pointer-events-none select-none absolute bottom-0 inset-x-0 flex justify-center overflow-hidden opacity-[0.04]">
+      <span class="font-serif italic text-[7rem] lg:text-[11rem] leading-none text-walnut whitespace-nowrap">
+        Simple • Honest • Handcrafted
+      </span>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-6 reveal">
+        <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold mb-2">Simple Process</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-walnut mb-8">Three easy steps to launch.</h2>
+
+        <div class="space-y-5">
+          <div class="flex gap-5 p-6 rounded-2xl bg-oat border border-wheat shadow-sm">
+            <span class="font-serif text-4xl text-sage shrink-0">01</span>
+            <div>
+              <h3 class="text-lg font-semibold text-walnut">Quick Chat on WhatsApp</h3>
+              <p class="text-sm text-stone mt-1 leading-relaxed">Send your business name, a few photos, and any color mood you like. No complicated briefs required.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-5 p-6 rounded-2xl bg-sage-soft border border-sage/20 shadow-sm">
+            <span class="font-serif text-4xl text-terracotta shrink-0">02</span>
+            <div>
+              <h3 class="text-lg font-semibold text-walnut">Interactive Live Preview</h3>
+              <p class="text-sm text-stone mt-1 leading-relaxed">I build a custom, animated preview link so you can open it on your own phone and share feedback.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-5 p-6 rounded-2xl bg-terracotta-soft border border-terracotta/20 shadow-sm">
+            <span class="font-serif text-4xl text-walnut shrink-0">03</span>
+            <div>
+              <h3 class="text-lg font-semibold text-walnut">Refinement & Go Live</h3>
+              <p class="text-sm text-stone mt-1 leading-relaxed">Once every detail feels right, your website launches with working WhatsApp buttons ready for customers.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 reveal">
+        <p class="text-xs uppercase tracking-[0.2em] text-sage font-semibold mb-2">Common Questions</p>
+        <h2 class="font-serif text-4xl sm:text-5xl text-walnut mb-8">Helpful details.</h2>
+
+        <div class="space-y-3">
+          <div class="rounded-2xl bg-oat border border-wheat overflow-hidden shadow-sm">
+            <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base text-walnut">
+              <span>Do I need any technical knowledge?</span>
+              <span class="faq-icon text-sage text-xl">+</span>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm text-stone leading-relaxed">
+              Not at all. Just share your business info and photos on WhatsApp—I handle the entire design, layout, animation, and setup.
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-oat border border-wheat overflow-hidden shadow-sm">
+            <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base text-walnut">
+              <span>Can customers book or inquire on WhatsApp?</span>
+              <span class="faq-icon text-sage text-xl">+</span>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm text-stone leading-relaxed">
+              Yes. Buttons and forms can open directly inside your WhatsApp chat with the customer's exact request already typed out.
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-oat border border-wheat overflow-hidden shadow-sm">
+            <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base text-walnut">
+              <span>Can you use my own photos and logo?</span>
+              <span class="faq-icon text-sage text-xl">+</span>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm text-stone leading-relaxed">
+              Yes, your real photos, menus, and logo fit right in. If you don't have photos yet, I can style the site with curated photography that matches your space.
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-oat border border-wheat overflow-hidden shadow-sm">
+            <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-sm sm:text-base text-walnut">
+              <span>Will the website look good on phones?</span>
+              <span class="faq-icon text-sage text-xl">+</span>
+            </button>
+            <div class="faq-panel hidden px-6 pb-5 text-sm text-stone leading-relaxed">
+              Every layout is built mobile-first so it scrolls smoothly and looks sharp across Android, iPhone, tablets, and desktops.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Quick WhatsApp Brief Section -->
+  <section id="contact" class="py-24 bg-walnut text-parchment">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5 reveal space-y-6">
+        <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Let’s Build Together</p>
+        <h2 class="font-serif text-5xl sm:text-6xl leading-[1.02]">Ready to give your business a <span class="italic text-terracotta">fresh look?</span></h2>
+        <p class="text-parchment/75 text-base leading-relaxed">
+          Select your business type and send a quick brief directly to Anmol on WhatsApp.
+        </p>
+        <div class="pt-4 border-t border-parchment/15 space-y-1">
+          <p class="text-xs uppercase tracking-widest text-parchment/50">WhatsApp Direct</p>
+          <a href="tel:+917011363007" class="font-serif text-3xl text-parchment hover:text-terracotta transition-colors block">+91 70113 63007</a>
+          <p class="text-xs text-parchment/55">Fast replies • Custom quotes after a quick chat</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-parchment text-walnut rounded-[2rem] p-7 sm:p-10 shadow-2xl reveal space-y-6">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-stone mb-3">Business Type</label>
+          <div class="flex flex-wrap gap-2" id="biz-group">
+            <button type="button" class="chip-btn selected px-4 py-2 rounded-full border border-wheat text-sm font-medium transition-all" data-val="Cafe / Bakery">Cafe / Bakery</button>
+            <button type="button" class="chip-btn px-4 py-2 rounded-full border border-wheat text-sm font-medium transition-all" data-val="Clinic / Healthcare">Clinic</button>
+            <button type="button" class="chip-btn px-4 py-2 rounded-full border border-wheat text-sm font-medium transition-all" data-val="Salon / Beauty">Salon</button>
+            <button type="button" class="chip-btn px-4 py-2 rounded-full border border-wheat text-sm font-medium transition-all" data-val="Boutique / Brand">Boutique</button>
+            <button type="button" class="chip-btn px-4 py-2 rounded-full border border-wheat text-sm font-medium transition-all" data-val="Homestay / Events">Stays & Events</button>
+            <button type="button" class="chip-btn px-4 py-2 rounded-full border border-wheat text-sm font-medium transition-all" data-val="Other">Other</button>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input id="client-name" type="text" placeholder="Your Name" class="w-full px-5 py-3.5 rounded-2xl bg-oat border border-wheat text-sm focus:outline-none focus:border-sage" />
+          <input id="client-biz" type="text" placeholder="Business Name" class="w-full px-5 py-3.5 rounded-2xl bg-oat border border-wheat text-sm focus:outline-none focus:border-sage" />
+        </div>
+
+        <textarea id="client-msg" rows="3" placeholder="Tell me briefly what kind of website vibe you’d like..." class="w-full px-5 py-3.5 rounded-2xl bg-oat border border-wheat text-sm focus:outline-none focus:border-sage resize-none"></textarea>
+
+        <button id="send-wa-btn" type="button" class="w-full py-4 rounded-full bg-sage text-parchment font-semibold text-sm hover:bg-sage-dark transition-all shadow-lg flex items-center justify-center gap-2">
+          <span>Send Message on WhatsApp</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer -->
+  <footer class="py-10 bg-walnut border-t border-parchment/10 text-parchment/60 text-sm">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="logo.jpeg.jpeg" alt="Vivieda Web Logo" class="h-10 w-10 rounded-full object-cover border border-wheat/40" />
+        <span class="font-serif text-2xl text-parchment">Vivieda Web</span>
+      </div>
+      <p>Designed & built by Anmol • +91 70113 63007</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Pill -->
+  <a href="https://wa.me/917011363007?text=Hi%20Anmol!%20Connecting%20from%20Vivieda%20Web."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="WhatsApp Anmol"
+     class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-terracotta text-parchment flex items-center justify-center shadow-2xl hover:scale-105 hover:bg-sage transition-all">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+  </a>
+
+  <script>
+    // Navbar scroll transition
+    const navbar = document.getElementById('navbar');
+    const navBrand = document.getElementById('nav-brand');
+    const navLinks = document.getElementById('nav-links');
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('bg-parchment/92', 'backdrop-blur-md', 'border-b', 'border-wheat');
+        navBrand.classList.remove('text-parchment');
+        navBrand.classList.add('text-walnut');
+        navLinks.classList.remove('text-parchment/90');
+        navLinks.classList.add('text-stone');
+      } else {
+        navbar.classList.remove('bg-parchment/92', 'backdrop-blur-md', 'border-b', 'border-wheat');
+        navBrand.classList.add('text-parchment');
+        navBrand.classList.remove('text-walnut');
+        navLinks.classList.add('text-parchment/90');
+        navLinks.classList.remove('text-stone');
+      }
+    });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Interactive Brand Mood Switcher
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const preview = document.getElementById('mood-preview');
+        const tag = document.getElementById('mood-tag');
+        const cta = document.getElementById('mood-cta');
+        document.getElementById('mood-brand').textContent = btn.dataset.name;
+        tag.textContent = btn.dataset.tag;
+
+        preview.style.background = btn.dataset.bg;
+        preview.style.color = btn.dataset.ink;
+        tag.style.background = btn.dataset.accent;
+        tag.style.color = btn.dataset.bg;
+        cta.style.background = btn.dataset.sub;
+        cta.style.color = btn.dataset.bg === '#231D18' ? '#1E1A16' : '#F7F1E5';
+      });
+    });
+
+    // Live WhatsApp Simulator
+    const waFlows = {
+      cafe: {
+        user: 'Hi! I’d like to reserve a table for 4 at <strong>Amber & Oat</strong> this evening around 7 PM.',
+        reply: 'Your table for 4 is noted! See you at 7 PM ☕'
+      },
+      clinic: {
+        user: 'Hello, I want to request a dental checkup slot at <strong>Solis Care Studio</strong> for tomorrow morning.',
+        reply: 'We have 10:30 AM and 11:15 AM open. Which works best for you?'
+      },
+      salon: {
+        user: 'Hi! I’m interested in a bridal consultation at <strong>Velvet & Clay</strong> next weekend.',
+        reply: 'Lovely! Sharing our consultation slots right away ✨'
+      }
+    };
+    document.querySelectorAll('.wa-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.wa-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const flow = waFlows[btn.dataset.flow];
+        document.getElementById('wa-user-msg').innerHTML = `<p>${flow.user}</p>`;
+        document.getElementById('wa-reply-msg').innerHTML = `<p>${flow.reply}</p>`;
+      });
+    });
+
+    // Before / After Slider Drag
+    const slider = document.getElementById('ba-slider');
+    const after = document.getElementById('ba-after');
+    const handle = document.getElementById('ba-handle');
+    let isDragging = false;
+
+    const moveSlider = (clientX) => {
+      const rect = slider.getBoundingClientRect();
+      let x = clientX - rect.left;
+      x = Math.max(0, Math.min(x, rect.width));
+      const pct = (x / rect.width) * 100;
+      after.style.width = `${pct}%`;
+      handle.style.left = `${pct}%`;
+    };
+
+    handle.addEventListener('mousedown', () => isDragging = true);
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('mousemove', (e) => { if (isDragging) moveSlider(e.clientX); });
+    handle.addEventListener('touchstart', () => isDragging = true);
+    window.addEventListener('touchend', () => isDragging = false);
+    window.addEventListener('touchmove', (e) => { if (isDragging) moveSlider(e.touches[0].clientX); });
+    slider.addEventListener('click', (e) => moveSlider(e.clientX));
+
+    // Concept Filter Tabs
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active');
+          b.classList.add('bg-oat', 'text-walnut');
+        });
+        btn.classList.add('active');
+        btn.classList.remove('bg-oat', 'text-walnut');
+
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.concept-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.cat === filter) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const isOpen = !panel.classList.contains('hidden');
+        panel.classList.toggle('hidden');
+        icon.textContent = isOpen ? '+' : '−';
+      });
+    });
+
+    // Brief Builder
+    let selectedBiz = 'Cafe / Bakery';
+    document.querySelectorAll('#biz-group .chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#biz-group .chip-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        selectedBiz = btn.dataset.val;
+      });
+    });
+
+    document.getElementById('send-wa-btn').addEventListener('click', () => {
+      const name = document.getElementById('client-name').value.trim() || 'there';
+      const biz = document.getElementById('client-biz').value.trim() || 'my business';
+      const note = document.getElementById('client-msg').value.trim();
+
+      let msg = `Hi Anmol! My name is ${name}.\nI want to build a website for *${biz}* (${selectedBiz}).`;
+      if (note) msg += `\nIdea: ${note}`;
+      msg += `\nSent from Vivieda Web.`;
+      window.open(`https://wa.me/917011363007?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
